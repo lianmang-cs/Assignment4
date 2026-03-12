@@ -1,5 +1,34 @@
 import java.util.Stack;
 public class BalancedSymbols {
+    //method to check if the char is an open symbol
+    public boolean isOpenSymbol(char c) {
+        if(c == '(' || c == '{' || c == '[' || c == '¿' || c == '<') {
+            return true;
+        }
+        //not open symbol
+        return false;
+    }
+    //method to check if the char is a closed symbol
+    public boolean isClosedSymbol(char c) {
+        if(c == ')' || c == '}' || c == ']' || c == '?' || c == '>') {
+            return true;
+        }
+        //not closed symbol
+        return false;
+    }
+    //method to check if the symbols are a matching pair
+    public boolean isMatching(char open, char close) {
+        if(open == '(' && close == ')' ||
+                open == '{' && close == '}' ||
+                open == '[' && close == ']' ||
+                open == '<' && close == '>' ||
+                open == '¿' && close == '?') {
+            return true;
+        }
+        //not matching pair
+        return false;
+    }
+    //method for closed symbols
     public String isBalanced(String s) {
         //Initialize a stack for the characters
         Stack<Character> charStack = new Stack<>();
@@ -12,7 +41,7 @@ public class BalancedSymbols {
             //check if the char is a closed symbol
 
             //check if the char are the same: open AND closed
-
+                    if(c == '(' && ')' c == '{' || c == '[' || c == '¿' || c == '<')
             //returns YES if the string is balanced
             return "YES";
         }
