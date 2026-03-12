@@ -34,20 +34,36 @@ public class BalancedSymbols {
         Stack<Character> charStack = new Stack<>();
         //Iterate through the string
         for(int i = 0; i < s.length(); i++) {
-            //store each char value
-            char c = s.charAt(i);
-            //check if the char is an open symbol
-
-            //check if the char is a closed symbol
-
-            //check if the char are the same: open AND closed
-                    if(c == '(' && ')' c == '{' || c == '[' || c == '¿' || c == '<')
-            //returns YES if the string is balanced
+            //store current char value
+            char curr = s.charAt(i);
+            //if it's an opening symbol
+            if(isOpenSymbol(curr)) {
+                //push it into the stack
+                charStack.push(curr);
+            }
+            //else if it's a closing symbol
+            else if(isClosedSymbol(curr)) {
+                if(charStack.isEmpty()) {
+                    return "NO";
+                }
+                //pop the last open symbol from the stack
+                char open = charStack.pop();
+                //compare the opening symbol and curr (closing symbol)
+                if(!isMatching(open, curr)) {
+                    //return NO if they don't match
+                    return "NO";
+                }
+            }
+        }
+        //check if the stack is empty (all opening char match a closing char)
+        if(charStack.isEmpty()) {
+            //string is balanced: return YES
             return "YES";
         }
-
-        //returns NO if the string is not balanced
-        return "NO";
+        else {
+            //string is not balanced: return NO
+            return "NO";
+        }
     }
     //Test
     public static void main(String[] args) {
@@ -55,14 +71,18 @@ public class BalancedSymbols {
         String s1 = "{[()]}";
         String s2 = "{[(])}¿";
         String s3 = "{{[[(()<>)]]}}";
+        String s4 = "";
+        String s5 = "<{[(";
 
         //Should output YES
-        b.isBalanced(s1);
+        System.out.println(b.isBalanced(s1));
         //Should output NO
-        b.isBalanced(s2);
+        System.out.println(b.isBalanced(s2));
         //Should output YES
-        b.isBalanced(s3);
-
-
+        System.out.println(b.isBalanced(s3));
+        //What about an empty string? Should output YES
+        System.out.println(b.isBalanced(s4));
+        //What about a string with only opening symbols? Should output NO
+        System.out.println(b.isBalanced(s5));
     }
 }
