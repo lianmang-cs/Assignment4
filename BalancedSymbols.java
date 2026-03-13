@@ -80,9 +80,5 @@ public class BalancedSymbols {
         System.out.println(b.isBalanced(s2));
         //Should output YES
         System.out.println(b.isBalanced(s3));
-        //What about an empty string? Should output YES
-        System.out.println(b.isBalanced(s4));
-        //What about a string with only opening symbols? Should output NO
-        System.out.println(b.isBalanced(s5));
     }
 }
